@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "endOfLine": "lf",
+  "ignorePatterns": [
+    "**/.agents/skills/**",
+    "**/.claude/**",
+    "**/.codex/**",
+    "**/dist/**",
+    "**/.next/**",
+    "pnpm-lock.yaml"
+  ],
+  "printWidth": 100,
+  "semi": true,
+  "singleQuote": false,
+  "sortImports": {
+    "groups": [
+      "builtin",
+      "external",
+      ["internal", "subpath"],
+      ["parent", "sibling", "index"],
+      "style",
+      "unknown"
+    ],
+    "newlinesBetween": false
+  },
+  "tabWidth": 2,
+  "trailingComma": "all"
+}
