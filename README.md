@@ -13,7 +13,7 @@
 
 [![npm version](https://img.shields.io/npm/v/react-plock)](https://www.npmjs.com/package/react-plock)
 [![bundle size](https://img.shields.io/bundlephobia/minzip/react-plock)](https://bundlephobia.com/package/react-plock)
-[![license](https://img.shields.io/npm/l/react-plock)](./LICENSE)
+[![npm downloads](https://img.shields.io/npm/dm/react-plock)](https://www.npmjs.com/package/react-plock)
 
 </div>
 
