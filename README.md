@@ -161,41 +161,6 @@ import type { Responsive } from "react-plock";
 type Responsive<V> = V | ({ base: V } & { [minWidth: number]: V });
 ```
 
-## Migrating from v3
-
-v4 renames `Masonry` to `Plock` and `VirtualMasonry` to `PlockVirtual`, and moves the `config` options to top-level props. Each list of values with its `media` list becomes one breakpoint map: the first value becomes `base`, and each next value applies from the matching `media` width.
-
-```tsx
-// v3
-<Masonry
-  items={items}
-  config={{
-    columns: [1, 2, 3],
-    gap: [24, 12, 6],
-    media: [640, 768, 1024],
-    useBalancedLayout: true,
-  }}
-  render={renderItem}
-/>
-
-// v4
-<Plock
-  items={items}
-  columns={{ base: 1, 640: 2, 768: 3 }}
-  gap={{ base: 24, 640: 12, 768: 6 }}
-  balanced
-  render={renderItem}
-/>
-```
-
-This gives the same grid as v3, where the second value applied from the first `media` width and the last `media` width had no effect.
-
-- `config.useBalancedLayout` is now `balanced`.
-- `render` now gets each item's position in `items`. In v3 it got the item's position in its column.
-- `style` is now merged with the grid's own styles instead of being replaced.
-- Falsy items, such as `0` or `""`, are rendered like any other item.
-- The internal hooks and layout helpers are no longer exported.
-
 ## Examples
 
 - [Vite](./examples/with-vite) · [live demo](https://react-plock-with-vite.vercel.app/)
