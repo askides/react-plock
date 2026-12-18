@@ -4,10 +4,10 @@ import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
 
 export default defineConfig({
-  plugins: [react(), dts({ rollupTypes: true })],
+  plugins: [react(), dts({ bundleTypes: true })],
   build: {
     lib: {
-      entry: resolve(__dirname, "src/index.tsx"),
+      entry: resolve(import.meta.dirname, "src/index.tsx"),
       formats: ["es", "cjs"],
       fileName: (format) => {
         return `index.${format}.js`;
