@@ -1,5 +1,10 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
+  <img src=".github/assets/logo-light.svg" alt="Plock logo" width="64" height="64">
+</picture>
+
 # Plock
 
 **The tiny masonry grid for React.**
