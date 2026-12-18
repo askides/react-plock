@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react(), dts({ rollupTypes: true })],
   build: {
     lib: {
-      entry: resolve(__dirname, "src/index.tsx"),
+      entry: resolve(__dirname, "src/index.ts"),
       formats: ["es", "cjs"],
       // The package is "type": "module", so Node reads every .js file in it as ESM.
       // The CommonJS build needs the .cjs extension to load with require().
