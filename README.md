@@ -6,6 +6,7 @@ React Plock is a tree-shakeable **ultra small** npm package (**less than 1kB gzi
 
 - **Masonry Layout**: Create beautiful masonry layouts with ease.
 - **Balanced Layout**: Create a more visually harmonious masonry grid by considering the height of each item.
+- **Virtual Grid**: Render lists of any length, Pinterest style, from `react-plock/virtual`.
 - **Responsive**: Automatically adapts to different screen sizes and devices.
 - **Customizable**: Customize the layout to match your needs.
 - **TypeScript Ready**: Get the strength of type-safe languages.
@@ -66,6 +67,43 @@ Unlike the default layout which distributes items sequentially, the balanced lay
   render={(item) => <img src={item.url} alt={item.alt} style={{ width: "100%" }} />}
 />
 ```
+
+### Virtual Grid
+
+For long or endless lists, import `VirtualMasonry` from `react-plock/virtual`. It takes the same `items`, `render` and `config` as `Masonry`, places each item in the shortest column, and mounts only the tiles near the viewport, so 100,000 items cost about as much as 50. Apps that only use `Masonry` don't ship any of it.
+
+```tsx
+import { VirtualMasonry } from "react-plock/virtual";
+
+const Gallery = ({ pins, loadMore }) => {
+  return (
+    <VirtualMasonry
+      items={pins}
+      getKey={(pin) => pin.id}
+      estimateHeight={(pin, columnWidth) => (columnWidth * pin.height) / pin.width}
+      onEndReached={loadMore}
+      config={{
+        columns: [2, 3, 5],
+        gap: [8, 12, 16],
+        media: [640, 1024, 1280],
+      }}
+      render={(pin) => (
+        <img src={pin.src} alt={pin.alt} style={{ width: "100%", display: "block" }} />
+      )}
+    />
+  );
+};
+```
+
+On top of the `Masonry` props, it takes:
+
+- `getKey(item, idx)`: a stable key for each item, such as its id. Defaults to the index. Use it when items can be added anywhere but the end.
+- `estimateHeight(item, columnWidth)`: the tile's height before it is measured. Tiles are measured as they mount, so this is optional, but an exact value, such as one from an image's width and height, means nothing moves while scrolling. Defaults to `columnWidth`.
+- `overscan`: how far above and below the viewport to render tiles, in px. Defaults to 600.
+- `scrollElement`: a ref to the element that scrolls the grid, when it isn't the window.
+- `onEndReached()`: called once for each `items` length when the shortest column's end comes within `overscan` of the viewport. Load the next page here.
+
+Tiles are positioned absolutely inside the grid, so give the grid no padding. On the server, the grid renders empty and fills in on the client, since the tiles that are visible depend on the viewport.
 
 ### API Reference
 
