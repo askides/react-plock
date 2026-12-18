@@ -12,21 +12,18 @@
     "type": "git",
     "url": "git+https://github.com/askides/react-plock.git"
   },
-  "directories": {
-    "dist": "dist"
-  },
   "files": [
     "dist"
   ],
   "type": "module",
-  "main": "dist/index.es.js",
+  "main": "dist/index.cjs",
   "module": "dist/index.es.js",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.es.js",
-      "require": "./dist/index.cjs.js"
+      "require": "./dist/index.cjs"
     }
   },
   "scripts": {
