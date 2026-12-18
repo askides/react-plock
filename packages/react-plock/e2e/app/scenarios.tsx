@@ -58,6 +58,18 @@ export const scenarios: Record<string, () => React.ReactNode> = {
       />
     );
   },
+  "falsy-items": () => {
+    return (
+      <Masonry
+        data-testid="grid"
+        items={[0, 1, 2, 3, 4, 5]}
+        config={{ columns: 3 }}
+        render={(id) => {
+          return <Box item={{ id, height: 50 }} />;
+        }}
+      />
+    );
+  },
   "custom-element": () => {
     return (
       <Masonry

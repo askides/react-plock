@@ -55,6 +55,16 @@ test("fills the columns left to right, keeping the order of the items", async ({
   ]);
 });
 
+test("keeps falsy items such as 0", async ({ page }) => {
+  await page.goto("/?scenario=falsy-items");
+
+  expect(ids(await readColumns(page))).toEqual([
+    [0, 3],
+    [1, 4],
+    [2, 5],
+  ]);
+});
+
 test("gives every column the same width and uses gap between columns and rows", async ({
   page,
 }) => {
