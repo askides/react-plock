@@ -112,6 +112,8 @@ Use `gap` to set the same spacing between columns and rows. To set them separate
 />
 ```
 
+When you use `media`, the server render and the first client render use the first value of each list, so the grid is in the server HTML and hydrates without a mismatch. It switches to the current breakpoint right after hydration.
+
 #### Other Props
 
 As you can see, by using `React.ComponentPropsWithoutRef<"div">` you can simply pass every available property to the div, some examples are **id** and **className**. The only one property that will be overwritten will be the `style` because is used internally for the masonry generation.

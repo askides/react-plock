@@ -134,6 +134,9 @@ importers:
       jsdom:
         specifier: ^31.3.0
         version: 31.3.0
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3

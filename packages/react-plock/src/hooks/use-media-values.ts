@@ -1,61 +1,72 @@
-import { useState, useEffect } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 
+const noop = () => {};
+
+function getServerIndex() {
+  return 0;
+}
+
+/**
+ * Picks the values for the current breakpoint. The server and the first client render use
+ * the first value, so the grid renders on the server and hydrates without a mismatch.
+ */
 export function useMediaValues(
   medias: number[] | undefined,
   columns: number[],
   columnGap: number[],
   rowGap: number[],
 ) {
-  const [values, setValues] = useState({ columns: 0, columnGap: 1, rowGap: 1 });
+  // Keyed by value, so an inline `config={{ media: [...] }}` doesn't resubscribe on every render.
+  const mediaKey = medias ? medias.join(",") : "";
 
-  useEffect(() => {
-    if (!medias) {
-      setValues({
-        columns: columns[0],
-        columnGap: columnGap[0],
-        rowGap: rowGap[0],
-      });
-
-      return;
+  const queries = useMemo(() => {
+    if (!mediaKey || typeof window === "undefined" || !window.matchMedia) {
+      return [];
     }
 
-    const mediaQueries = medias.map((media) => {
+    return mediaKey.split(",").map((media) => {
       return window.matchMedia(`(min-width: ${media}px)`);
     });
+  }, [mediaKey]);
 
-    const onSizeChange = () => {
-      let matches = 0;
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      if (!queries.length) {
+        return noop;
+      }
 
-      mediaQueries.forEach((mediaQuery) => {
-        if (mediaQuery.matches) {
-          matches++;
+      for (const query of queries) {
+        query.addEventListener("change", onChange);
+      }
+
+      return () => {
+        for (const query of queries) {
+          query.removeEventListener("change", onChange);
         }
-      });
+      };
+    },
+    [queries],
+  );
 
-      // Update Values
-      const idx = Math.min(mediaQueries.length - 1, Math.max(0, matches));
+  const getIndex = useCallback(() => {
+    let matches = 0;
 
-      setValues({
-        columns: columns[idx],
-        columnGap: columnGap[idx],
-        rowGap: rowGap[idx],
-      });
-    };
-
-    // Initial Call
-    onSizeChange();
-
-    // Apply Listeners
-    for (const mediaQuery of mediaQueries) {
-      mediaQuery.addEventListener("change", onSizeChange);
+    for (const query of queries) {
+      if (query.matches) {
+        matches++;
+      }
     }
 
-    return () => {
-      for (const mediaQuery of mediaQueries) {
-        mediaQuery.removeEventListener("change", onSizeChange);
-      }
-    };
-  }, [medias, columns, columnGap, rowGap]);
+    return Math.max(0, Math.min(queries.length - 1, matches));
+  }, [queries]);
 
-  return values;
+  const idx = useSyncExternalStore(subscribe, getIndex, getServerIndex);
+
+  const columnsValue = columns[idx];
+  const columnGapValue = columnGap[idx];
+  const rowGapValue = rowGap[idx];
+
+  return useMemo(() => {
+    return { columns: columnsValue, columnGap: columnGapValue, rowGap: rowGapValue };
+  }, [columnsValue, columnGapValue, rowGapValue]);
 }
