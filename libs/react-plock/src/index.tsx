@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from "react";
-import { useGridStyles } from "./utils/useGridStyles";
-import { useMediaValues } from "./utils/useMediaValues";
+import { useGridStyles } from "./utils/use-grid-styles";
+import { useMediaValues } from "./utils/use-media-values";
 
 export function asList(data: number | number[]) {
   return Array.isArray(data) ? data : [data];
