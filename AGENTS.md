@@ -6,8 +6,13 @@ The 1kB masonry grid for React. These are instructions for coding agents and the
 
 - Commit messages follow Conventional Commits. The whole message is lowercase, the scope is required, and no line is longer than 100 characters: `fix(lib): keep item order on resize`. Common scopes are `lib`, `examples`, `release` and `all`.
 - A git hook checks each message when you commit; `pnpm install` sets it up. CI does not check messages, so never skip the hook.
-- Merging to `main` releases nothing. A maintainer runs the Release workflow by hand with the new version, and it publishes every commit merged since the last tag. The release notes list those commit messages.
-- Never bump versions, tag or write release notes: the release workflow does it.
+- Every push to `main` runs the Release workflow. semantic-release reads the commits since the last tag, and their types decide whether it publishes to npm and which version it picks:
+  - `feat` makes a minor release.
+  - `fix`, `perf` and `refactor` make a patch release.
+  - `docs`, `test`, `ci`, `style`, `build` and `chore` commits release nothing on their own.
+  - A `!` before the colon, as in `feat(lib)!: drop react 18`, or a `BREAKING CHANGE:` footer, makes a major release. Use either only when the maintainers agree.
+- The release notes and `CHANGELOG.md` list the `feat`, `fix`, `perf`, `revert` and `refactor` commits, so pick the type that tells people what changed for them.
+- Never bump versions, tag, write release notes or edit `CHANGELOG.md`: the release workflow does it.
 - Pull requests are merged by squash or rebase, so every commit message ends up on `main`.
 
 ### Commits

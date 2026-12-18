@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Masonry } from "react-plock";
-import { Button } from "./ui/Button";
+import { Button } from "./ui/button";
 
 const items = [
   { height: 600, color: "#D32F2F", id: 1 }, // Extra Tall - Darker Red
