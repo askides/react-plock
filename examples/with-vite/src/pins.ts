@@ -2,9 +2,25 @@ export type Pin = {
   id: number;
   /** Width / height of the tile. */
   ratio: number;
-  /** One of the tile tones in the stylesheet, 0 to 3. */
-  tone: number;
+  /** Start and end colours of the tile's gradient. */
+  from: string;
+  to: string;
 };
+
+const palettes = [
+  ["#ff9a8b", "#ff6a88"],
+  ["#a18cd1", "#fbc2eb"],
+  ["#84fab0", "#8fd3f4"],
+  ["#fccb90", "#d57eeb"],
+  ["#43e97b", "#38f9d7"],
+  ["#fa709a", "#fee140"],
+  ["#30cfd0", "#330867"],
+  ["#5ee7df", "#b490ca"],
+  ["#f6d365", "#fda085"],
+  ["#667eea", "#764ba2"],
+  ["#89f7fe", "#66a6ff"],
+  ["#fddb92", "#d1fdff"],
+];
 
 const ratios = [
   [3, 4],
@@ -21,7 +37,9 @@ export function createPin(id: number): Pin {
   const seed = (id * 2654435761) >>> 0;
   const [width, height] = ratios[seed % ratios.length];
 
-  return { id, ratio: width / height, tone: (seed >>> 8) % 4 };
+  const [from, to] = palettes[(seed >>> 8) % palettes.length];
+
+  return { id, ratio: width / height, from, to };
 }
 
 export function createPins(start: number, count: number): Pin[] {
