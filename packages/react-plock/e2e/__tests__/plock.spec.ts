@@ -142,7 +142,7 @@ test.describe("responsive breakpoints", () => {
   });
 });
 
-test("balances the columns by height when useBalancedLayout is set", async ({ page }) => {
+test("balances the columns by height when balanced is set", async ({ page }) => {
   await page.goto("/?scenario=balanced");
 
   // Items go to the shortest column once their heights are measured.
