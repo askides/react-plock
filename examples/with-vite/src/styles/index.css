@@ -1,3 +1,222 @@
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --text: #1c1b19;
+  --muted: #6f6b63;
+  --line: #e6e3dc;
+  --accent: #1c1b19;
+  --radius: 18px;
+  --shadow: 0 1px 2px rgb(28 27 25 / 6%), 0 8px 24px rgb(28 27 25 / 6%);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121211;
+    --surface: #1c1b1a;
+    --text: #f3f1ec;
+    --muted: #a19c92;
+    --line: #2c2a27;
+    --accent: #f3f1ec;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  padding: 0 16px 48px;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  margin: 0 -16px 16px;
+  padding: 8px 16px;
+  /* Opaque on purpose: a backdrop blur has to be redrawn every time a tile mounts or unmounts
+     under it, which flickers while the virtual grid scrolls. */
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  grid-template-columns: repeat(3, 4px);
+  gap: 2px;
+  align-items: end;
+  height: 16px;
+}
+
+.brand-mark span {
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.brand-mark span:nth-child(1) {
+  height: 16px;
+}
+
+.brand-mark span:nth-child(2) {
+  height: 10px;
+}
+
+.brand-mark span:nth-child(3) {
+  height: 13px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  align-items: center;
+}
+
+.options {
+  display: flex;
+  gap: 14px;
+  padding: 0 16px;
+}
+
+.options + .options,
+.options + .stat,
+.options + .repo,
+.stat + .repo {
+  border-left: 1px solid var(--line);
+}
+
+.options a,
+.options button,
+.repo {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.repo {
+  padding-left: 16px;
+}
+
+.options a:hover,
+.options button:hover,
+.repo:hover {
+  color: var(--text);
+}
+
+.options [aria-current="page"],
+.options [aria-checked="true"] {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.options a:focus-visible,
+.options button:focus-visible,
+.repo:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (max-width: 640px) {
+  .controls {
+    gap: 8px 20px;
+    width: 100%;
+  }
+
+  .controls > * {
+    padding: 0;
+    border: 0 !important;
+  }
+}
+
+.stat {
+  padding: 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat strong {
+  color: var(--text);
+}
+
+.tile {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 200ms ease;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: none;
+  }
+
+  .tile:hover {
+    transform: none;
+  }
+}
+
+.tile-id,
+.tile-ratio {
+  position: absolute;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 75%);
+  color: #1c1b19;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tile-id {
+  top: 10px;
+  left: 10px;
+}
+
+.tile-ratio {
+  right: 10px;
+  bottom: 10px;
+  font-weight: 600;
 }

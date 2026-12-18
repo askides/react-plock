@@ -1,7 +1,7 @@
 {
   "name": "react-plock",
   "version": "3.7.4",
-  "description": "The 1kB Masonry Grid for React",
+  "description": "The tiny masonry grid for React",
   "homepage": "https://github.com/askides/react-plock#readme",
   "bugs": {
     "url": "https://github.com/askides/react-plock/issues"
@@ -24,6 +24,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.es.js",
       "require": "./dist/index.cjs"
+    },
+    "./virtual": {
+      "types": "./dist/virtual.d.ts",
+      "import": "./dist/virtual.es.js",
+      "require": "./dist/virtual.cjs"
     }
   },
   "scripts": {

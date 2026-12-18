@@ -18,7 +18,7 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
   ],
-  // Serves the scenario app in e2e/app, which renders Masonry straight from src.
+  // Serves the scenario app in e2e/app, which renders Plock and PlockVirtual straight from src.
   webServer: {
     command: `vite --config e2e/app/vite.config.ts --port ${port} --strictPort`,
     url: `http://localhost:${port}`,
