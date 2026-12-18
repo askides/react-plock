@@ -97,6 +97,17 @@ import { PlockVirtual } from "react-plock/virtual";
 > [!NOTE]
 > Tiles are absolutely positioned, so don't add padding to the grid. On the server it renders empty and fills in on the client.
 
+## Performance
+
+|                                     | Result                                    |
+| ----------------------------------- | ----------------------------------------- |
+| `PlockVirtual`, 100,000 items       | 22 to 30 tiles mounted, scrolls at 60 fps |
+| `balanced` layout, 20,000 items     | 0.6 s, down from 11.4 s in v3.7.3         |
+| `Plock` bundle                      | 1.9 kB gzipped                            |
+| `Plock` and `PlockVirtual` together | 2.9 kB gzipped                            |
+
+Scrolling measured in headless Chromium, layout times with React 18.3. Bundle sizes are the ES build.
+
 ## Props
 
 | Prop        | Type                                    | Default | Description                                           |
