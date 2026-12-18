@@ -1,3 +1,9 @@
+## [3.7.1](https://github.com/askides/react-plock/compare/v3.7.0...v3.7.1) (2026-12-18)
+
+### Refactors
+
+* **lib:** split layout helpers and hooks out of the component file ([#74](https://github.com/askides/react-plock/issues/74)) ([d647a5b](https://github.com/askides/react-plock/commit/d647a5b84a24b546362f3659c1a9c30672d2ff63))
+
 ## [3.7.0](https://github.com/askides/react-plock/compare/v3.6.1...v3.7.0) (2026-12-18)
 
 ### Features
