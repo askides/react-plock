@@ -51,8 +51,9 @@ body {
   min-height: 48px;
   margin: 0 -16px 16px;
   padding: 8px 16px;
-  background: color-mix(in srgb, var(--bg) 80%, transparent);
-  backdrop-filter: blur(12px);
+  /* Opaque on purpose: a backdrop blur has to be redrawn every time a tile mounts or unmounts
+     under it, which flickers while the virtual grid scrolls. */
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
