@@ -1,5 +1,5 @@
-import { MasonryDemo } from "./masonry-demo";
+import { PlockDemo } from "./plock-demo";
 
 export default function Home() {
-  return <MasonryDemo gridHref="/" virtualHref="/virtual" />;
+  return <PlockDemo gridHref="/" virtualHref="/virtual" />;
 }

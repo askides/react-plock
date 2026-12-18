@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Masonry } from "react-plock";
+import { Plock } from "react-plock";
 import { createPins } from "./pins";
 import { Header } from "./ui/header";
 import { PinCard } from "./ui/pin-card";
@@ -15,7 +15,7 @@ const manyPins = createPins(0, MANY);
 type Layout = "default" | "balanced";
 type Size = "few" | "many";
 
-export function MasonryDemo({ gridHref, virtualHref }: { gridHref: string; virtualHref: string }) {
+export function PlockDemo({ gridHref, virtualHref }: { gridHref: string; virtualHref: string }) {
   const [layout, setLayout] = useState<Layout>("balanced");
   const [size, setSize] = useState<Size>("few");
   const pins = size === "many" ? manyPins : fewPins;
@@ -43,14 +43,14 @@ export function MasonryDemo({ gridHref, virtualHref }: { gridHref: string; virtu
         />
       </Header>
 
-      <Masonry
+      <Plock
         items={pins}
-        config={{
-          columns: [2, 3, 4, 5],
-          gap: [12, 16, 20, 20],
-          media: [640, 900, 1200, 1500],
-          useBalancedLayout: layout === "balanced",
+        getKey={(pin) => {
+          return pin.id;
         }}
+        columns={{ base: 2, 640: 3, 900: 4, 1200: 5, 1600: 6 }}
+        gap={{ base: 12, 640: 16 }}
+        balanced={layout === "balanced"}
         render={(pin) => {
           return <PinCard pin={pin} />;
         }}

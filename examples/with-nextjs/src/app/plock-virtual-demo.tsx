@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { VirtualMasonry } from "react-plock/virtual";
+import { PlockVirtual } from "react-plock/virtual";
 import { createPins, pinHeight } from "./pins";
 import { Header } from "./ui/header";
 import { PinCard } from "./ui/pin-card";
@@ -9,7 +9,13 @@ import { PinCard } from "./ui/pin-card";
 const PAGE_SIZE = 1000;
 const MAX_PINS = 50_000;
 
-export function VirtualDemo({ gridHref, virtualHref }: { gridHref: string; virtualHref: string }) {
+export function PlockVirtualDemo({
+  gridHref,
+  virtualHref,
+}: {
+  gridHref: string;
+  virtualHref: string;
+}) {
   const [pins, setPins] = useState(() => {
     return createPins(0, PAGE_SIZE);
   });
@@ -28,18 +34,15 @@ export function VirtualDemo({ gridHref, virtualHref }: { gridHref: string; virtu
         </span>
       </Header>
 
-      <VirtualMasonry
+      <PlockVirtual
         items={pins}
         getKey={(pin) => {
           return pin.id;
         }}
         estimateHeight={pinHeight}
         onEndReached={loadMore}
-        config={{
-          columns: [2, 3, 4, 5],
-          gap: [12, 16, 20, 20],
-          media: [640, 900, 1200, 1500],
-        }}
+        columns={{ base: 2, 640: 3, 900: 4, 1200: 5, 1600: 6 }}
+        gap={{ base: 12, 640: 16 }}
         render={(pin) => {
           return <PinCard pin={pin} />;
         }}

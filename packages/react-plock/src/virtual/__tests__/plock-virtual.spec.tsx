@@ -2,7 +2,7 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { VirtualMasonry } from "../virtual-masonry";
+import { PlockVirtual } from "../plock-virtual";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -44,10 +44,10 @@ afterEach(() => {
   document.body.innerHTML = "";
 });
 
-describe("VirtualMasonry", () => {
+describe("PlockVirtual", () => {
   it("renders only the tiles near the viewport", () => {
     const { container } = mount(
-      <VirtualMasonry
+      <PlockVirtual
         items={items}
         getKey={(item) => {
           return item.id;
@@ -56,9 +56,9 @@ describe("VirtualMasonry", () => {
           return item.height;
         }}
         overscan={0}
-        config={{ columns: 4, gap: 0 }}
-        render={(item) => {
-          return item.id;
+        columns={4}
+        render={(item, index) => {
+          return `${item.id}:${index}`;
         }}
       />,
     );
@@ -69,18 +69,19 @@ describe("VirtualMasonry", () => {
     expect(grid.style.height).toBe("250000px");
     // jsdom's window is 768 px tall: 8 rows of 4 tiles.
     expect(tiles(container)).toHaveLength(32);
+    expect(tiles(container)[5].textContent).toBe("item-5:5");
     expect(tiles(container)[1].style.transform).toMatch(/^translate\(250px/);
   });
 
   it("renders the tiles for the new range on scroll", () => {
     const { container } = mount(
-      <VirtualMasonry
+      <PlockVirtual
         items={items}
         estimateHeight={(item) => {
           return item.height;
         }}
         overscan={0}
-        config={{ columns: 4, gap: 0 }}
+        columns={4}
         render={(item) => {
           return item.id;
         }}
@@ -103,13 +104,13 @@ describe("VirtualMasonry", () => {
     const onEndReached = vi.fn();
 
     mount(
-      <VirtualMasonry
+      <PlockVirtual
         items={items.slice(0, 8)}
         estimateHeight={(item) => {
           return item.height;
         }}
         onEndReached={onEndReached}
-        config={{ columns: 4 }}
+        columns={4}
         render={(item) => {
           return item.id;
         }}
@@ -121,9 +122,9 @@ describe("VirtualMasonry", () => {
 
   it("renders an empty container on the server", () => {
     const html = renderToString(
-      <VirtualMasonry
+      <PlockVirtual
         items={items}
-        config={{ columns: 4 }}
+        columns={4}
         render={(item) => {
           return item.id;
         }}

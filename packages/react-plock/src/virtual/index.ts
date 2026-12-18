@@ -1,2 +1,3 @@
-export { VirtualMasonry } from "./virtual-masonry";
-export type { VirtualMasonryProps } from "./virtual-masonry";
+export { PlockVirtual } from "./plock-virtual";
+export type { PlockVirtualProps } from "./plock-virtual";
+export type { Responsive } from "../types";

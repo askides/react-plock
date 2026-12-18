@@ -1,5 +1,5 @@
-import { VirtualDemo } from "../virtual-demo";
+import { PlockVirtualDemo } from "../plock-virtual-demo";
 
 export default function VirtualPage() {
-  return <VirtualDemo gridHref="/" virtualHref="/virtual" />;
+  return <PlockVirtualDemo gridHref="/" virtualHref="/virtual" />;
 }

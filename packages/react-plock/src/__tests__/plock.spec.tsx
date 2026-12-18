@@ -1,8 +1,8 @@
-import { act } from "react";
+import { act, createRef } from "react";
 import { createRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Masonry } from "../masonry";
+import { Plock } from "../plock";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -17,7 +17,7 @@ function mount(element: React.ReactElement) {
   return { container, root };
 }
 
-function mockMatchMedia(width: number) {
+function mockViewport(width: number) {
   vi.stubGlobal("matchMedia", (query: string) => {
     const minWidth = Number(/min-width: (\d+)px/.exec(query)?.[1] ?? 0);
 
@@ -70,18 +70,21 @@ function columnsText(container: HTMLElement) {
   });
 }
 
+function renderText(item: string | number) {
+  return String(item);
+}
+
 afterEach(() => {
   MockResizeObserver.instances = [];
   vi.unstubAllGlobals();
-  document.body.innerHTML = "";
 });
 
-describe("Masonry", () => {
-  it("renders the grid on the server with the first breakpoint", () => {
+describe("Plock", () => {
+  it("renders on the server with the base values", () => {
     const html = renderToString(
-      <Masonry
+      <Plock
         items={[1, 2, 3, 4]}
-        config={{ columns: [2, 4], media: [640, 1024] }}
+        columns={{ base: 2, 1024: 4 }}
         render={(item) => {
           return <span>{`item ${item}`}</span>;
         }}
@@ -89,40 +92,75 @@ describe("Masonry", () => {
     );
 
     expect(html).toContain("repeat(2, minmax(0, 1fr))");
-    expect(html).toContain("item 1");
     expect(html).toContain("item 4");
   });
 
-  it("renders the tiles on the first client render", () => {
+  it("deals items into columns in turn, keeping falsy items", () => {
+    const { container } = mount(<Plock items={[0, "", 1, 2]} columns={2} render={renderText} />);
+
+    expect(columnsText(container)).toEqual([
+      ["0", "1"],
+      ["", "2"],
+    ]);
+  });
+
+  it("passes each item's index in the list to render", () => {
     const { container } = mount(
-      <Masonry
-        items={["a", "b", "c"]}
-        config={{ columns: 3 }}
-        render={(item) => {
-          return item;
+      <Plock
+        items={["a", "b", "c", "d"]}
+        columns={2}
+        render={(item, index) => {
+          return `${item}${index}`;
         }}
       />,
     );
 
-    expect(container.textContent).toBe("abc");
+    expect(columnsText(container)).toEqual([
+      ["a0", "c2"],
+      ["b1", "d3"],
+    ]);
   });
 
-  it("picks the columns for the current breakpoint", () => {
-    mockMatchMedia(800);
+  it("picks the values for the current viewport", () => {
+    mockViewport(800);
 
     const { container } = mount(
-      <Masonry
-        items={[1, 2, 3, 4]}
-        config={{ columns: [1, 2, 3], media: [640, 768, 1024] }}
-        render={(item) => {
-          return item;
-        }}
+      <Plock
+        items={[1, 2, 3]}
+        columns={{ base: 1, 640: 2, 1024: 3 }}
+        gap={{ base: 8, 768: 24 }}
+        render={renderText}
       />,
     );
 
     const grid = container.firstElementChild as HTMLElement;
 
-    expect(grid.style.gridTemplateColumns).toMatch(/^repeat\(3,/);
+    expect(grid.style.gridTemplateColumns).toMatch(/^repeat\(2,/);
+    expect(grid.style.columnGap).toBe("24px");
+  });
+
+  it("merges className and style, and forwards the ref", () => {
+    const ref = createRef<HTMLElement>();
+
+    const { container } = mount(
+      <Plock
+        ref={ref}
+        as="section"
+        className="grid"
+        style={{ margin: 4 }}
+        items={[1]}
+        columns={1}
+        render={renderText}
+      />,
+    );
+
+    const grid = container.firstElementChild as HTMLElement;
+
+    expect(ref.current).toBe(grid);
+    expect(grid.tagName).toBe("SECTION");
+    expect(grid.className).toBe("grid");
+    expect(grid.style.margin).toBe("4px");
+    expect(grid.style.display).toBe("grid");
   });
 
   it("balances columns by measured height in one update", () => {
@@ -132,9 +170,13 @@ describe("Masonry", () => {
     const items = ["a:300", "b:100", "c:100", "d:100", "e:100"];
 
     const { container } = mount(
-      <Masonry
+      <Plock
         items={items}
-        config={{ columns: 2, useBalancedLayout: true }}
+        getKey={(item) => {
+          return item;
+        }}
+        columns={2}
+        balanced
         render={(item) => {
           renders++;
 
@@ -161,20 +203,11 @@ describe("Masonry", () => {
     expect(renders).toBe(items.length);
   });
 
-  it("keeps the default layout when the balanced layout is off", () => {
+  it("doesn't measure tiles when balanced is off", () => {
     vi.stubGlobal("ResizeObserver", MockResizeObserver);
 
-    const { container } = mount(
-      <Masonry
-        items={["a:300", "b:100", "c:100"]}
-        config={{ columns: 2 }}
-        render={(item) => {
-          return item;
-        }}
-      />,
-    );
+    mount(<Plock items={["a:300", "b:100"]} columns={2} render={renderText} />);
 
     expect(MockResizeObserver.instances[0]?.targets.size ?? 0).toBe(0);
-    expect(columnsText(container)).toEqual([["a:300", "c:100"], ["b:100"]]);
   });
 });

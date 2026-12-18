@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
-import { MasonryDemo } from "./masonry-demo";
-import { VirtualDemo } from "./virtual-demo";
+import { PlockDemo } from "./plock-demo";
+import { PlockVirtualDemo } from "./plock-virtual-demo";
 import "./styles/index.css";
 
 function App() {
@@ -21,9 +21,9 @@ function App() {
   }, []);
 
   return hash === "#virtual" ? (
-    <VirtualDemo gridHref="#" virtualHref="#virtual" />
+    <PlockVirtualDemo gridHref="#" virtualHref="#virtual" />
   ) : (
-    <MasonryDemo gridHref="#" virtualHref="#virtual" />
+    <PlockDemo gridHref="#" virtualHref="#virtual" />
   );
 }
 
