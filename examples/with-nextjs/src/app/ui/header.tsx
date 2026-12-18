@@ -12,17 +12,17 @@ export function Header({
   children?: ReactNode;
 }) {
   return (
-    <>
-      <header className="header">
-        <a className="brand" href={gridHref}>
-          <span className="brand-mark" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-          Plock
-        </a>
-        <nav className="nav">
+    <header className="header">
+      <a className="brand" href={gridHref}>
+        <span className="brand-mark" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+        Plock
+      </a>
+      <div className="controls">
+        <nav className="options" aria-label="Example">
           <a href={gridHref} aria-current={active === "grid" ? "page" : undefined}>
             Masonry
           </a>
@@ -30,11 +30,11 @@ export function Header({
             Virtual
           </a>
         </nav>
-        <a className="nav-link repo" href="https://github.com/askides/react-plock">
+        {children}
+        <a className="repo" href="https://github.com/askides/react-plock">
           GitHub
         </a>
-      </header>
-      {children ? <div className="toolbar">{children}</div> : null}
-    </>
+      </div>
+    </header>
   );
 }

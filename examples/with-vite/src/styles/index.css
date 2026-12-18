@@ -36,9 +36,7 @@ body {
 }
 
 .page {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 20px 48px;
+  padding: 0 16px 48px;
 }
 
 .header {
@@ -46,11 +44,13 @@ body {
   top: 0;
   z-index: 10;
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
   align-items: center;
-  height: 48px;
-  margin: 0 -20px;
-  padding: 0 20px;
+  justify-content: space-between;
+  min-height: 48px;
+  margin: 0 -16px 16px;
+  padding: 8px 16px;
   background: color-mix(in srgb, var(--bg) 80%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -92,91 +92,79 @@ body {
   height: 13px;
 }
 
-.nav {
-  display: flex;
-  gap: 2px;
-}
-
-.nav a,
-.nav-link {
-  padding: 6px 10px;
-  border-radius: 6px;
-  color: var(--muted);
-  font-size: 14px;
-  text-decoration: none;
-}
-
-.nav a:hover,
-.nav-link:hover {
-  color: var(--text);
-}
-
-.nav a[aria-current="page"] {
-  color: var(--text);
-  background: var(--line);
-}
-
-.repo {
-  margin-left: auto;
-}
-
-.toolbar {
+.controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 20px;
+  gap: 8px 0;
   align-items: center;
-  padding: 16px 0;
 }
 
-.control {
+.options {
   display: flex;
-  gap: 8px;
-  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
 }
 
-.control-label {
-  color: var(--muted);
-  font-size: 14px;
+.options + .options,
+.options + .stat,
+.options + .repo,
+.stat + .repo {
+  border-left: 1px solid var(--line);
 }
 
-.segmented {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: 8px;
-  background: var(--line);
-}
-
-.segment {
-  padding: 4px 10px;
+.options a,
+.options button,
+.repo {
+  padding: 0;
   border: 0;
-  border-radius: 6px;
-  background: transparent;
+  background: none;
   color: var(--muted);
   font: inherit;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.segment:hover {
+.repo {
+  padding-left: 16px;
+}
+
+.options a:hover,
+.options button:hover,
+.repo:hover {
   color: var(--text);
 }
 
-.segment.active {
-  background: var(--surface);
+.options [aria-current="page"],
+.options [aria-checked="true"] {
   color: var(--text);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+  font-weight: 500;
 }
 
-.segment:focus-visible,
-.nav a:focus-visible,
-.nav-link:focus-visible,
+.options a:focus-visible,
+.options button:focus-visible,
+.repo:focus-visible,
 .brand:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (max-width: 640px) {
+  .controls {
+    gap: 8px 20px;
+    width: 100%;
+  }
+
+  .controls > * {
+    padding: 0;
+    border: 0 !important;
+  }
 }
 
 .stat {
+  padding: 0 16px;
   color: var(--muted);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
