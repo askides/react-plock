@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react(), dts({ rollupTypes: true })],
   build: {
     lib: {
-      entry: resolve(__dirname, "src/index.tsx"),
+      entry: resolve(__dirname, "src/index.ts"),
       formats: ["es", "cjs"],
       fileName: (format) => {
         return `index.${format}.js`;
