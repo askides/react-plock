@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Masonry } from "react-plock";
 import { Button } from "./ui/button";
 
-const items = [
+const baseItems = [
   { height: 600, color: "#D32F2F", id: 1 }, // Extra Tall - Darker Red
   { height: 200, color: "#00796B", id: 2 }, // Short - Darker Teal
   { height: 400, color: "#1976D2", id: 3 }, // Tall - Darker Blue
@@ -28,21 +29,37 @@ const items = [
   { height: 300, color: "#E65100", id: 21 }, // Medium-Short - Darker Orange
 ];
 
+const MANY_ITEMS = 5000;
+
+// The same tiles repeated, to show how the layouts handle long lists.
+const manyItems = Array.from({ length: MANY_ITEMS }, (_, idx) => {
+  return { ...baseItems[idx % baseItems.length], id: idx + 1 };
+});
+
 export default function Home() {
   const [isBalanced, setIsBalanced] = useState(false);
+  const [isMany, setIsMany] = useState(false);
+  const items = isMany ? manyItems : baseItems;
 
   return (
     <div style={{ padding: "16px", fontFamily: "system-ui" }}>
       <fieldset style={{ padding: 16 }}>
         <legend>Settings</legend>
-
         <Button
           onClick={() => {
             return setIsBalanced(!isBalanced);
           }}
         >
           {isBalanced ? "Balanced Layout" : "Default Layout"}
-        </Button>
+        </Button>{" "}
+        <Button
+          onClick={() => {
+            return setIsMany(!isMany);
+          }}
+        >
+          {isMany ? `${MANY_ITEMS.toLocaleString()} items` : `${baseItems.length} items`}
+        </Button>{" "}
+        <Link href="/virtual">Virtual grid with 50,000 items</Link>
       </fieldset>
 
       <div style={{ paddingTop: "16px" }} />
