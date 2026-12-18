@@ -21,4 +21,5 @@ jobs:
       - run: pnpm install
       - run: pnpm lint
       - run: pnpm format:check
+      - run: pnpm run --filter react-plock typecheck
       - run: pnpm run --filter react-plock test
