@@ -30,15 +30,18 @@
     "test": "vitest run",
     "build": "vite build",
     "prepack": "cp ../../README.md ../../LICENSE .",
+    "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json"
   },
   "devDependencies": {
     "@microsoft/api-extractor": "^7.61.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.3.0",
+    "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^6.0.3",
     "vite": "^8.4.4",
