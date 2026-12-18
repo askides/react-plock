@@ -1,3 +1,9 @@
+## [3.7.4](https://github.com/askides/react-plock/compare/v3.7.3...v3.7.4) (2026-12-18)
+
+### Performance
+
+* **lib:** speed up the balanced layout and render the grid on the server ([#80](https://github.com/askides/react-plock/issues/80)) ([b4065d9](https://github.com/askides/react-plock/commit/b4065d9df6b023a4e4bd0eab31a867381f5fce6e))
+
 ## [3.7.3](https://github.com/askides/react-plock/compare/v3.7.2...v3.7.3) (2026-12-18)
 
 ### Refactors
