@@ -1,3 +1,13 @@
+## [4.0.0](https://github.com/askides/react-plock/compare/v3.7.4...v4.0.0) (2026-12-18)
+
+### ⚠ BREAKING CHANGES
+
+* **lib:** rename to plock and add plockvirtual with responsive top-level props (#82)
+
+### Features
+
+* **lib:** rename to plock and add plockvirtual with responsive top-level props ([#82](https://github.com/askides/react-plock/issues/82)) ([cefa7fb](https://github.com/askides/react-plock/commit/cefa7fb99e57cf889d1b68584f8a3b21e01635b1))
+
 ## [3.7.4](https://github.com/askides/react-plock/compare/v3.7.3...v3.7.4) (2026-12-18)
 
 ### Performance
