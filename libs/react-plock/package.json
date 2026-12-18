@@ -1,6 +1,6 @@
 {
   "name": "react-plock",
-  "version": "3.6.1",
+  "version": "3.7.0",
   "description": "The 1kB Masonry Grid for React",
   "homepage": "https://github.com/askides/react-plock#readme",
   "bugs": {
@@ -12,28 +12,24 @@
     "type": "git",
     "url": "git+https://github.com/askides/react-plock.git"
   },
-  "directories": {
-    "dist": "dist"
-  },
   "files": [
     "dist"
   ],
   "type": "module",
-  "main": "dist/index.es.js",
+  "main": "dist/index.cjs",
   "module": "dist/index.es.js",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.es.js",
-      "require": "./dist/index.cjs.js"
+      "require": "./dist/index.cjs"
     }
   },
   "scripts": {
     "test": "vitest run",
     "build": "vite build",
-    "lib:publish": "npm publish react-plock",
-    "lib:publish:dev": "npm publish react-plock --tag dev"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json"
   },
   "devDependencies": {
     "@types/react": "^19.0.1",

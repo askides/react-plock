@@ -19,6 +19,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm format:check
+      - run: pnpm run --filter react-plock typecheck
       - run: pnpm run --filter react-plock test
       - run: pnpm run --filter react-plock build
       - run: pnpm run --filter "./examples/*" build
