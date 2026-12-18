@@ -21,7 +21,7 @@ export function createDataColumns<T>(data: T[][] = [], columns = 3) {
 
   for (let idx = 0; idx < columns; idx++) {
     for (let jdx = 0; jdx < data.length; jdx += 1) {
-      if (data[jdx][idx]) {
+      if (idx < data[jdx].length) {
         result[idx].push(data[jdx][idx]);
       }
     }

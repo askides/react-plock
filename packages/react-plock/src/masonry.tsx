@@ -1,5 +1,5 @@
 import type React from "react";
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useGridStyles } from "./hooks/use-grid-styles";
 import { useMediaValues } from "./hooks/use-media-values";
 import { asList, createBalancedColumns, createChunks, createDataColumns } from "./layout";
@@ -30,7 +30,11 @@ export function Masonry<T>({
   as: Component = "div",
   ...rest
 }: MasonryProps<T>) {
-  const [heights, setHeights] = useState<Map<T, number>>(new Map());
+  const [heights, setHeights] = useState<Map<T, number>>(() => {
+    return new Map();
+  });
+
+  const observer = useHeightObserver(config.useBalancedLayout, setHeights);
 
   const columnsList = useMemo(() => {
     return asList(config.columns);
@@ -57,12 +61,13 @@ export function Masonry<T>({
     return null;
   }
 
-  // Choose layout strategy based on config
-  const dataColumns = config.useBalancedLayout
-    ? createBalancedColumns(items, columns, (item) => {
-        return heights.get(item) ?? 0;
-      })
-    : createDataColumns(createChunks(items, columns), columns);
+  // Until the first tiles are measured, the balanced layout starts from the default one.
+  const dataColumns =
+    observer && heights.size > 0
+      ? createBalancedColumns(items, columns, (item) => {
+          return heights.get(item) ?? 0;
+        })
+      : createDataColumns(createChunks(items, columns), columns);
 
   return (
     <Component {...rest} style={styles}>
@@ -71,27 +76,9 @@ export function Masonry<T>({
           <MasonryRow gap={rowGap} key={columnIdx}>
             {column.map((item, idx) => {
               return (
-                <div
-                  key={idx}
-                  ref={(node) => {
-                    if (node && config.useBalancedLayout) {
-                      const height = node.getBoundingClientRect().height;
-
-                      if (heights.get(item) !== height) {
-                        // Update heights state if changed, triggering re-render
-                        setHeights((prev) => {
-                          const next = new Map(prev);
-
-                          next.set(item, height);
-
-                          return next;
-                        });
-                      }
-                    }
-                  }}
-                >
+                <MasonryTile key={idx} item={item} observer={observer}>
                   {render(item, idx)}
-                </div>
+                </MasonryTile>
               );
             })}
           </MasonryRow>
@@ -99,6 +86,94 @@ export function Masonry<T>({
       })}
     </Component>
   );
+}
+
+type HeightObserver<T> = {
+  observe: (node: Element, item: T) => void;
+  unobserve: (node: Element) => void;
+};
+
+/**
+ * One ResizeObserver for every tile. It measures tiles when they mount and whenever their size
+ * changes, such as when an image loads, and commits all new heights in a single state update.
+ */
+function useHeightObserver<T>(
+  enabled: boolean | undefined,
+  setHeights: React.Dispatch<React.SetStateAction<Map<T, number>>>,
+) {
+  const [observer] = useState<HeightObserver<T> | null>(() => {
+    if (typeof ResizeObserver === "undefined") {
+      return null;
+    }
+
+    const items = new Map<Element, T>();
+
+    const resizeObserver = new ResizeObserver((entries) => {
+      const measured = new Map<T, number>();
+
+      for (const entry of entries) {
+        if (items.has(entry.target)) {
+          const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+
+          measured.set(items.get(entry.target) as T, height);
+        }
+      }
+
+      setHeights((prev) => {
+        let next: Map<T, number> | undefined;
+
+        for (const [item, height] of measured) {
+          if (prev.get(item) !== height) {
+            next ??= new Map(prev);
+            next.set(item, height);
+          }
+        }
+
+        return next ?? prev;
+      });
+    });
+
+    return {
+      observe: (node, item) => {
+        items.set(node, item);
+        resizeObserver.observe(node);
+      },
+      unobserve: (node) => {
+        items.delete(node);
+        resizeObserver.unobserve(node);
+      },
+    };
+  });
+
+  return enabled ? observer : null;
+}
+
+function MasonryTile<T>({
+  item,
+  observer,
+  children,
+}: {
+  item: T;
+  observer: HeightObserver<T> | null;
+  children: React.ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+
+    if (!node || !observer) {
+      return;
+    }
+
+    observer.observe(node, item);
+
+    return () => {
+      observer.unobserve(node);
+    };
+  }, [observer, item]);
+
+  return <div ref={ref}>{children}</div>;
 }
 
 export function MasonryRow({ children, gap }: { children: React.ReactNode; gap: number }) {

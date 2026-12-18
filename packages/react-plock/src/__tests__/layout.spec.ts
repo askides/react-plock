@@ -139,4 +139,13 @@ describe("Balanced Layout", () => {
       [3, 6],
     ]);
   });
+
+  it("should keep falsy items in the columns", () => {
+    const result = createDataColumns(createChunks([0, "", false, null, 1], 2), 2);
+
+    expect(result).toEqual([
+      [0, false, 1],
+      ["", null],
+    ]);
+  });
 });
