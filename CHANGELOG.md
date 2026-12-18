@@ -1,0 +1,13 @@
+## [3.7.0](https://github.com/askides/react-plock/compare/v3.6.1...v3.7.0) (2026-12-18)
+
+### Features
+
+* support separate columnGap and rowGap ([#61](https://github.com/askides/react-plock/issues/61)) ([92e4003](https://github.com/askides/react-plock/commit/92e400313ec8d23e5934ae23868cd87790af5465)), closes [#60](https://github.com/askides/react-plock/issues/60)
+
+### Bug Fixes
+
+* **lib:** make require() load the commonjs build ([#69](https://github.com/askides/react-plock/issues/69)) ([8425b01](https://github.com/askides/react-plock/commit/8425b012d01ab0b1c796c41b9adb4b042f15a7d3))
+
+### Refactors
+
+* **all:** rename files to kebab-case ([#65](https://github.com/askides/react-plock/issues/65)) ([fd837c2](https://github.com/askides/react-plock/commit/fd837c2bc7b54a483b7127505d60a584476275a3))
