@@ -27,7 +27,7 @@ npm install react-plock
 Using Plock with the new v3 APIs it's a piece of cake. Here's an example of how can you create a masonry grid. You can even see a demo of this example by clicking [here](https://react-plock-with-vite.vercel.app/).
 
 ```tsx
-import { Masonry } from 'react-plock';
+import { Masonry } from "react-plock";
 
 const ImagesMasonry = () => {
   const items = [...imageUrls];
@@ -40,9 +40,7 @@ const ImagesMasonry = () => {
         gap: [24, 12, 6],
         media: [640, 768, 1024],
       }}
-      render={(item, idx) => (
-        <img key={idx} src={item} style={{ width: '100%', height: 'auto' }} />
-      )}
+      render={(item, idx) => <img key={idx} src={item} style={{ width: "100%", height: "auto" }} />}
     />
   );
 };
@@ -65,9 +63,7 @@ Unlike the default layout which distributes items sequentially, the balanced lay
     media: [640, 768, 1024],
     useBalancedLayout: true, // Enable balanced layout
   }}
-  render={(item) => (
-    <img src={item.url} alt={item.alt} style={{ width: '100%' }} />
-  )}
+  render={(item) => <img src={item.url} alt={item.alt} style={{ width: "100%" }} />}
 />
 ```
 
@@ -76,7 +72,7 @@ Unlike the default layout which distributes items sequentially, the balanced lay
 Here's the TypeScript definition for the Masonry Component, below you can find a more detailed explanation.
 
 ```ts
-export type MasonryProps<T> = React.ComponentPropsWithoutRef<'div'> & {
+export type MasonryProps<T> = React.ComponentPropsWithoutRef<"div"> & {
   items: T[];
   render: (item: T, idx: number) => React.ReactNode;
   config: {

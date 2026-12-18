@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export function useMediaValues(
   medias: number[] | undefined,
   columns: number[],
   columnGap: number[],
-  rowGap: number[]
+  rowGap: number[],
 ) {
   const [values, setValues] = useState({ columns: 0, columnGap: 1, rowGap: 1 });
 
@@ -19,9 +19,9 @@ export function useMediaValues(
       return;
     }
 
-    const mediaQueries = medias.map((media) =>
-      {return window.matchMedia(`(min-width: ${media}px)`)}
-    );
+    const mediaQueries = medias.map((media) => {
+      return window.matchMedia(`(min-width: ${media}px)`);
+    });
 
     const onSizeChange = () => {
       let matches = 0;
@@ -47,12 +47,12 @@ export function useMediaValues(
 
     // Apply Listeners
     for (const mediaQuery of mediaQueries) {
-      mediaQuery.addEventListener('change', onSizeChange);
+      mediaQuery.addEventListener("change", onSizeChange);
     }
 
     return () => {
       for (const mediaQuery of mediaQueries) {
-        mediaQuery.removeEventListener('change', onSizeChange);
+        mediaQuery.removeEventListener("change", onSizeChange);
       }
     };
   }, [medias, columns, columnGap, rowGap]);

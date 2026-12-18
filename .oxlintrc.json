@@ -1,6 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "ignorePatterns": ["**/.agents/skills/**", "**/.claude/**", "**/.codex/**", "**/dist/**", "**/.next/**"],
+  "ignorePatterns": [
+    "**/.agents/skills/**",
+    "**/.claude/**",
+    "**/.codex/**",
+    "**/dist/**",
+    "**/.next/**"
+  ],
   "categories": {
     "correctness": "error",
     "perf": "warn",

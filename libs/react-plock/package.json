@@ -1,11 +1,24 @@
 {
   "name": "react-plock",
   "version": "3.6.1",
-  "type": "module",
   "description": "The 1kB Masonry Grid for React",
-  "author": "Renato Pozzi <askides@proton.me>",
   "homepage": "https://github.com/askides/react-plock#readme",
+  "bugs": {
+    "url": "https://github.com/askides/react-plock/issues"
+  },
   "license": "ISC",
+  "author": "Renato Pozzi <askides@proton.me>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/askides/react-plock.git"
+  },
+  "directories": {
+    "dist": "dist"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
   "main": "dist/index.es.js",
   "module": "dist/index.es.js",
   "types": "dist/index.d.ts",
@@ -16,30 +29,17 @@
       "require": "./dist/index.cjs.js"
     }
   },
-  "directories": {
-    "dist": "dist"
-  },
-  "files": [
-    "dist"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/askides/react-plock.git"
-  },
   "scripts": {
     "test": "vitest run",
     "build": "vite build",
     "lib:publish": "npm publish react-plock",
     "lib:publish:dev": "npm publish react-plock --tag dev"
   },
-  "bugs": {
-    "url": "https://github.com/askides/react-plock/issues"
-  },
-  "peerDependencies": {
-    "react": "^18.2.0 || ^19.0.0"
-  },
   "devDependencies": {
     "@types/react": "^19.0.1",
     "@types/react-dom": "^19.0.2"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
   }
 }

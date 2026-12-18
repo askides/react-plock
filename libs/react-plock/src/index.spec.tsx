@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { createBalancedColumns, createChunks, createDataColumns } from '.';
+import { describe, expect, it } from "vitest";
+import { createBalancedColumns, createChunks, createDataColumns } from ".";
 
-describe('Plock', () => {
-  it('should create chunks', () => {
+describe("Plock", () => {
+  it("should create chunks", () => {
     const data = [1, 2, 3, 4, 5, 6, 7, 8];
     const result = createChunks(data, 4);
 
@@ -12,13 +12,13 @@ describe('Plock', () => {
     ]);
   });
 
-  it('should create columns', () => {
+  it("should create columns", () => {
     const result = createDataColumns(
       [
         [1, 2, 3, 4],
         [5, 6, 7, 8],
       ],
-      4
+      4,
     );
 
     expect(result).toEqual([
@@ -29,7 +29,7 @@ describe('Plock', () => {
     ]);
   });
 
-  it('should create columns even with not equal values', () => {
+  it("should create columns even with not equal values", () => {
     const data = [1, 2, 3, 4, 5, 6, 7, 8, 9];
     const chunks = createChunks(data, 4);
     const result = createDataColumns(chunks, 4);
@@ -42,7 +42,7 @@ describe('Plock', () => {
     ]);
   });
 
-  it('should create columns even with not equal values', () => {
+  it("should create columns even with not equal values", () => {
     const data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
     const chunks = createChunks(data, 4);
     const result = createDataColumns(chunks, 4);
@@ -55,7 +55,7 @@ describe('Plock', () => {
     ]);
   });
 
-  it('should create columns even with not equal values another', () => {
+  it("should create columns even with not equal values another", () => {
     const data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
     const chunks = createChunks(data, 2);
     const result = createDataColumns(chunks, 2);
@@ -77,8 +77,8 @@ describe('Plock', () => {
   });
 });
 
-describe('Balanced Layout', () => {
-  it('should distribute items to columns based on height', () => {
+describe("Balanced Layout", () => {
+  it("should distribute items to columns based on height", () => {
     const items = [1, 2, 3, 4];
 
     const heightMap = new Map([
@@ -88,11 +88,9 @@ describe('Balanced Layout', () => {
       [4, 30], // shortest
     ]);
 
-    const result = createBalancedColumns(
-      items,
-      2,
-      (item) => {return heightMap.get(item) || 0}
-    );
+    const result = createBalancedColumns(items, 2, (item) => {
+      return heightMap.get(item) || 0;
+    });
 
     expect(result).toEqual([
       [1, 4], // Column 1: 100 + 30 = 130
@@ -100,20 +98,25 @@ describe('Balanced Layout', () => {
     ]);
   });
 
-  it('should handle empty items array', () => {
-    const result = createBalancedColumns([], 3, () => {return 0});
+  it("should handle empty items array", () => {
+    const result = createBalancedColumns([], 3, () => {
+      return 0;
+    });
 
     expect(result).toEqual([[], [], []]);
   });
 
-  it('should handle single column', () => {
+  it("should handle single column", () => {
     const items = [1, 2, 3];
-    const result = createBalancedColumns(items, 1, () => {return 100});
+
+    const result = createBalancedColumns(items, 1, () => {
+      return 100;
+    });
 
     expect(result).toEqual([[1, 2, 3]]);
   });
 
-  it('should maintain item order within columns', () => {
+  it("should maintain item order within columns", () => {
     const items = [1, 2, 3, 4, 5, 6];
 
     const heightMap = new Map([
@@ -125,11 +128,9 @@ describe('Balanced Layout', () => {
       [6, 50],
     ]);
 
-    const result = createBalancedColumns(
-      items,
-      3,
-      (item) => {return heightMap.get(item) || 0}
-    );
+    const result = createBalancedColumns(items, 3, (item) => {
+      return heightMap.get(item) || 0;
+    });
 
     // With equal heights, items should be distributed evenly while maintaining order
     expect(result).toEqual([
