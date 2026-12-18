@@ -31,9 +31,7 @@
   },
   "scripts": {
     "test": "vitest run",
-    "build": "vite build",
-    "lib:publish": "npm publish react-plock",
-    "lib:publish:dev": "npm publish react-plock --tag dev"
+    "build": "vite build"
   },
   "devDependencies": {
     "@types/react": "^19.0.1",
