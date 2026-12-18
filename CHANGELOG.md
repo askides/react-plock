@@ -1,3 +1,9 @@
+## [3.7.2](https://github.com/askides/react-plock/compare/v3.7.1...v3.7.2) (2026-12-18)
+
+### Bug Fixes
+
+* **lib:** declare the mit license in package.json ([#68](https://github.com/askides/react-plock/issues/68)) ([c91f0d3](https://github.com/askides/react-plock/commit/c91f0d3c94388ad88bdca2968103a9381918be58))
+
 ## [3.7.1](https://github.com/askides/react-plock/compare/v3.7.0...v3.7.1) (2026-12-18)
 
 ### Refactors
