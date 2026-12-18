@@ -29,6 +29,7 @@
   "scripts": {
     "test": "vitest run",
     "build": "vite build",
+    "prepack": "cp ../../README.md ../../LICENSE .",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json"
   },
   "devDependencies": {
