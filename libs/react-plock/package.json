@@ -6,7 +6,7 @@
   "bugs": {
     "url": "https://github.com/askides/react-plock/issues"
   },
-  "license": "ISC",
+  "license": "MIT",
   "author": "Renato Pozzi <askides@proton.me>",
   "repository": {
     "type": "git",
