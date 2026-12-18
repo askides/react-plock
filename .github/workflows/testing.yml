@@ -23,3 +23,28 @@ jobs:
       - run: pnpm run --filter react-plock test
       - run: pnpm run --filter react-plock build
       - run: pnpm run --filter "./examples/*" build
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Reads the pnpm version from packageManager in the root package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter react-plock exec playwright install --with-deps chromium
+      - run: pnpm run --filter react-plock test:e2e
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: packages/react-plock/test-results
+          retention-days: 7
