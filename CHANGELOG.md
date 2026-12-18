@@ -1,3 +1,9 @@
+## [3.7.3](https://github.com/askides/react-plock/compare/v3.7.2...v3.7.3) (2026-12-18)
+
+### Refactors
+
+* **all:** rename the libs folder to packages ([#78](https://github.com/askides/react-plock/issues/78)) ([b1c9cee](https://github.com/askides/react-plock/commit/b1c9cee9cb0dd4d4a62c28f43c06928ca69096e2)), closes [#77](https://github.com/askides/react-plock/issues/77)
+
 ## [3.7.2](https://github.com/askides/react-plock/compare/v3.7.1...v3.7.2) (2026-12-18)
 
 ### Bug Fixes
