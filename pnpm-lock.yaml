@@ -17,9 +17,6 @@ importers:
       '@commitlint/config-conventional':
         specifier: 21.3.0
         version: 21.3.0
-      '@microsoft/api-extractor':
-        specifier: ^7.61.1
-        version: 7.61.1(@types/node@22.20.8)
       '@semantic-release/changelog':
         specifier: 7.0.0
         version: 7.0.0(semantic-release@25.0.9(typescript@6.0.3))
@@ -41,21 +38,12 @@ importers:
       '@stylistic/eslint-plugin':
         specifier: ^6.1.0
         version: 6.1.0(eslint@10.17.0(jiti@2.7.0))(oxlint@1.98.0)
-      '@types/node':
-        specifier: ^22.20.8
-        version: 22.20.8
-      '@vitejs/plugin-react':
-        specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.4(@types/node@22.20.8)(jiti@2.7.0))
       conventional-changelog-conventionalcommits:
         specifier: 9.3.1
         version: 9.3.1
       husky:
         specifier: 9.1.7
         version: 9.1.7
-      jsdom:
-        specifier: ^31.3.0
-        version: 31.3.0
       oxfmt:
         specifier: ^0.83.0
         version: 0.83.0
@@ -65,18 +53,6 @@ importers:
       semantic-release:
         specifier: 25.0.9
         version: 25.0.9(typescript@6.0.3)
-      typescript:
-        specifier: ^6.0.3
-        version: 6.0.3
-      vite:
-        specifier: ^8.4.4
-        version: 8.4.4(@types/node@22.20.8)(jiti@2.7.0)
-      vite-plugin-dts:
-        specifier: ^5.1.2
-        version: 5.1.2(@microsoft/api-extractor@7.61.1(@types/node@22.20.8))(rolldown@1.5.1)(typescript@6.0.3)(vite@8.4.4(@types/node@22.20.8)(jiti@2.7.0))
-      vitest:
-        specifier: ^5.1.2
-        version: 5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.4(@types/node@22.20.8)(jiti@2.7.0))
 
   examples/with-nextjs:
     dependencies:
@@ -140,12 +116,36 @@ importers:
         specifier: ^18.2.0 || ^19.0.0
         version: 19.3.1
     devDependencies:
+      '@microsoft/api-extractor':
+        specifier: ^7.61.1
+        version: 7.61.1(@types/node@22.20.8)
+      '@types/node':
+        specifier: ^22.20.8
+        version: 22.20.8
       '@types/react':
         specifier: ^19.3.4
         version: 19.3.4
       '@types/react-dom':
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.4)
+      '@vitejs/plugin-react':
+        specifier: ^6.3.1
+        version: 6.3.1(vite@8.4.4(@types/node@22.20.8)(jiti@2.7.0))
+      jsdom:
+        specifier: ^31.3.0
+        version: 31.3.0
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vite:
+        specifier: ^8.4.4
+        version: 8.4.4(@types/node@22.20.8)(jiti@2.7.0)
+      vite-plugin-dts:
+        specifier: ^5.1.2
+        version: 5.1.2(@microsoft/api-extractor@7.61.1(@types/node@22.20.8))(rolldown@1.5.1)(typescript@6.0.3)(vite@8.4.4(@types/node@22.20.8)(jiti@2.7.0))
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.4(@types/node@22.20.8)(jiti@2.7.0))
 
 packages:
 
