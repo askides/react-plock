@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createBalancedColumns, createChunks, createDataColumns } from "./layout";
+import { createBalancedColumns, createChunks, createDataColumns } from "../layout";
 
 describe("Plock", () => {
   it("should create chunks", () => {
