@@ -12,27 +12,20 @@
     "format:check": "oxfmt --check"
   },
   "devDependencies": {
-    "@commitlint/cli": "21.2.2",
-    "@commitlint/config-conventional": "21.2.2",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@semantic-release/changelog": "7.0.0",
     "@semantic-release/commit-analyzer": "13.0.1",
     "@semantic-release/git": "11.0.1",
     "@semantic-release/github": "12.0.10",
     "@semantic-release/npm": "13.2.0",
     "@semantic-release/release-notes-generator": "14.1.1",
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "@types/node": "^18.14.4",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "conventional-changelog-conventionalcommits": "9.3.1",
     "husky": "9.1.7",
-    "jsdom": "^25.0.1",
-    "oxfmt": "^0.73.0",
-    "oxlint": "^1.73.0",
-    "semantic-release": "25.0.9",
-    "typescript": "^5.3.3",
-    "vite": "^6.0.3",
-    "vite-plugin-dts": "^4.3.0",
-    "vitest": "^2.1.8"
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "semantic-release": "25.0.9"
   },
   "packageManager": "pnpm@10.18.1+sha512.77a884a165cbba2d8d1c19e3b4880eee6d2fcabd0d879121e282196b80042351d5eb3ca0935fa599da1dc51265cc68816ad2bddd2a2de5ea9fdf92adbec7cd34"
 }

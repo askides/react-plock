@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from "react";
+import type React from "react";
+import { useState, useMemo } from "react";
 import { useGridStyles } from "./hooks/use-grid-styles";
 import { useMediaValues } from "./hooks/use-media-values";
 import { asList, createBalancedColumns, createChunks, createDataColumns } from "./layout";

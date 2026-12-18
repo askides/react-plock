@@ -4,3 +4,7 @@ packages:
 
 ignoredBuiltDependencies:
   - sharp
+
+overrides:
+  # @microsoft/api-extractor pins semver ~7.7.4, which has a known advisory.
+  semver@>=7.0.0 <7.8.6: ^7.8.6
