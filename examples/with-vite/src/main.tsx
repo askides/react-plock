@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
-import { ReactPlock } from "./react-plock";
-import { VirtualPlock } from "./virtual-plock";
+import { MasonryDemo } from "./masonry-demo";
+import { VirtualDemo } from "./virtual-demo";
 import "./styles/index.css";
 
 function App() {
@@ -10,6 +10,7 @@ function App() {
   useEffect(() => {
     const onHashChange = () => {
       setHash(window.location.hash);
+      window.scrollTo(0, 0);
     };
 
     window.addEventListener("hashchange", onHashChange);
@@ -19,7 +20,11 @@ function App() {
     };
   }, []);
 
-  return hash === "#virtual" ? <VirtualPlock /> : <ReactPlock />;
+  return hash === "#virtual" ? (
+    <VirtualDemo gridHref="#" virtualHref="#virtual" />
+  ) : (
+    <MasonryDemo gridHref="#" virtualHref="#virtual" />
+  );
 }
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
