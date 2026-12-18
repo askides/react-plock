@@ -9,8 +9,10 @@ export default defineConfig({
     lib: {
       entry: resolve(__dirname, "src/index.tsx"),
       formats: ["es", "cjs"],
+      // The package is "type": "module", so Node reads every .js file in it as ESM.
+      // The CommonJS build needs the .cjs extension to load with require().
       fileName: (format) => {
-        return `index.${format}.js`;
+        return format === "cjs" ? "index.cjs" : `index.${format}.js`;
       },
     },
     rollupOptions: {
