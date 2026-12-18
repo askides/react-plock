@@ -13,27 +13,19 @@ export function Header({
 }) {
   return (
     <header className="header">
-      <div className="header-top">
-        <div className="brand">
-          <span className="brand-mark" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-          <span className="brand-name">Plock</span>
-          <span className="brand-tag">The 1kB masonry grid for React</span>
-        </div>
-        <nav className="tabs">
-          <a className={active === "grid" ? "tab active" : "tab"} href={gridHref}>
+      <div className="bar">
+        <span className="name">Plock</span>
+        <nav className="nav">
+          <a href={gridHref} aria-current={active === "grid" ? "page" : undefined}>
             Masonry
           </a>
-          <a className={active === "virtual" ? "tab active" : "tab"} href={virtualHref}>
+          <a href={virtualHref} aria-current={active === "virtual" ? "page" : undefined}>
             Virtual
           </a>
-          <a className="tab" href="https://github.com/askides/react-plock">
-            GitHub
-          </a>
         </nav>
+        <a className="repo" href="https://github.com/askides/react-plock">
+          GitHub
+        </a>
       </div>
       {children ? <div className="controls">{children}</div> : null}
     </header>

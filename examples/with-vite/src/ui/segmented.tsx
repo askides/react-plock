@@ -12,9 +12,9 @@ export function Segmented<V extends string>({
   onChange: (value: V) => void;
 }) {
   return (
-    <div className="control">
+    <div className="control" role="radiogroup" aria-label={label}>
       <span className="control-label">{label}</span>
-      <div className="segmented" role="radiogroup" aria-label={label}>
+      <div className="segmented">
         {options.map((option) => {
           return (
             <button
@@ -22,7 +22,6 @@ export function Segmented<V extends string>({
               type="button"
               role="radio"
               aria-checked={option.value === value}
-              className={option.value === value ? "segment active" : "segment"}
               onClick={() => {
                 onChange(option.value);
               }}

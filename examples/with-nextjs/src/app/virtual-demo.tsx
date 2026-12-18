@@ -25,7 +25,7 @@ export function VirtualDemo({ gridHref, virtualHref }: { gridHref: string; virtu
       <Header active="virtual" gridHref={gridHref} virtualHref={virtualHref}>
         <span className="stat">
           <strong>{pins.length.toLocaleString("en-US")}</strong> of{" "}
-          {MAX_PINS.toLocaleString("en-US")} pins loaded. Only the ones on screen are in the DOM.
+          {MAX_PINS.toLocaleString("en-US")} tiles loaded. Only the tiles on screen are in the DOM.
         </span>
       </Header>
 
