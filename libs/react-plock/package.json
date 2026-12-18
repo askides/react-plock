@@ -36,8 +36,16 @@
     "lib:publish:dev": "npm publish react-plock --tag dev"
   },
   "devDependencies": {
+    "@microsoft/api-extractor": "^7.61.1",
+    "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0"
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "vite-plugin-dts": "^5.1.2",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0"
