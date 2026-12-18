@@ -3,13 +3,18 @@ import { useState, useEffect } from 'react';
 export function useMediaValues(
   medias: number[] | undefined,
   columns: number[],
-  gap: number[]
+  columnGap: number[],
+  rowGap: number[]
 ) {
-  const [values, setValues] = useState({ columns: 0, gap: 1 });
+  const [values, setValues] = useState({ columns: 0, columnGap: 1, rowGap: 1 });
 
   useEffect(() => {
     if (!medias) {
-      setValues({ columns: columns[0], gap: gap[0] });
+      setValues({
+        columns: columns[0],
+        columnGap: columnGap[0],
+        rowGap: rowGap[0],
+      });
       return;
     }
 
@@ -28,7 +33,11 @@ export function useMediaValues(
 
       // Update Values
       const idx = Math.min(mediaQueries.length - 1, Math.max(0, matches));
-      setValues({ columns: columns[idx], gap: gap[idx] });
+      setValues({
+        columns: columns[idx],
+        columnGap: columnGap[idx],
+        rowGap: rowGap[idx],
+      });
     };
 
     // Initial Call
@@ -44,7 +53,7 @@ export function useMediaValues(
         mediaQuery.removeEventListener('change', onSizeChange);
       }
     };
-  }, [medias, columns, gap]);
+  }, [medias, columns, columnGap, rowGap]);
 
   return values;
 }
