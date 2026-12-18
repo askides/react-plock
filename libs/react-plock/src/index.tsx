@@ -33,36 +33,39 @@ export function Masonry<T>({
   ...rest
 }: MasonryProps<T>) {
   const [heights, setHeights] = useState<Map<T, number>>(new Map());
-  const _columns = useMemo(() => asList(config.columns), [config.columns]);
-  const _columnGaps = useMemo(
-    () => asList(config.columnGap ?? config.gap ?? 0),
+  const columnsList = useMemo(() => {return asList(config.columns)}, [config.columns]);
+
+  const columnGapsList = useMemo(
+    () => {return asList(config.columnGap ?? config.gap ?? 0)},
     [config.columnGap, config.gap]
   );
-  const _rowGaps = useMemo(
-    () => asList(config.rowGap ?? config.gap ?? 0),
+
+  const rowGapsList = useMemo(
+    () => {return asList(config.rowGap ?? config.gap ?? 0)},
     [config.rowGap, config.gap]
   );
+
   const { columns, columnGap, rowGap } = useMediaValues(
     config.media,
-    _columns,
-    _columnGaps,
-    _rowGaps
+    columnsList,
+    columnGapsList,
+    rowGapsList
   );
 
   const styles = useGridStyles(columns, columnGap);
 
-  if (!columns) return null;
+  if (!columns) {return null;}
 
   // Choose layout strategy based on config
   const dataColumns = config.useBalancedLayout
-    ? createBalancedColumns(items, columns, (item) => heights.get(item) ?? 0)
+    ? createBalancedColumns(items, columns, (item) => {return heights.get(item) ?? 0})
     : createDataColumns(createChunks(items, columns), columns);
 
   return (
     <Component {...rest} style={styles}>
-      {dataColumns.map((column, columnIdx) => (
+      {dataColumns.map((column, columnIdx) => {return (
         <MasonryRow gap={rowGap} key={columnIdx}>
-          {column.map((item, idx) => (
+          {column.map((item, idx) => {return (
             <div
               key={idx}
               ref={(node) => {
@@ -73,7 +76,9 @@ export function Masonry<T>({
                     // Update heights state if changed, triggering re-render
                     setHeights((prev) => {
                       const next = new Map(prev);
+
                       next.set(item, height);
+
                       return next;
                     });
                   }
@@ -82,9 +87,9 @@ export function Masonry<T>({
             >
               {render(item, idx)}
             </div>
-          ))}
+          )})}
         </MasonryRow>
-      ))}
+      )})}
     </Component>
   );
 }
@@ -114,6 +119,7 @@ export function createChunks<T>(data: T[] = [], columns = 3) {
 
   for (let idx = 0; idx < data.length; idx += columns) {
     const slice = data.slice(idx, idx + columns);
+
     result.push(slice);
   }
 
@@ -121,7 +127,7 @@ export function createChunks<T>(data: T[] = [], columns = 3) {
 }
 
 export function createDataColumns<T>(data: T[][] = [], columns = 3) {
-  const result = Array.from<T[], T[]>({ length: columns }, () => []);
+  const result = Array.from<T[], T[]>({ length: columns }, () => {return []});
 
   for (let idx = 0; idx < columns; idx++) {
     for (let jdx = 0; jdx < data.length; jdx += 1) {
@@ -139,8 +145,8 @@ export function createBalancedColumns<T>(
   columns: number,
   getHeight: (item: T) => number
 ): T[][] {
-  const result = Array.from<T[], T[]>({ length: columns }, () => []);
-  const columnHeights = new Array(columns).fill(0);
+  const result = Array.from<T[], T[]>({ length: columns }, () => {return []});
+  const columnHeights = Array.from<number>({ length: columns }).fill(0);
 
   // Maintain original order, but distribute to shortest column
   for (const item of items) {

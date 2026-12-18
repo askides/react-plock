@@ -36,7 +36,7 @@ export default function Home() {
       <fieldset style={{ padding: 16 }}>
         <legend>Settings</legend>
 
-        <Button onClick={() => setIsBalanced(!isBalanced)}>
+        <Button onClick={() => {return setIsBalanced(!isBalanced)}}>
           {isBalanced ? 'Balanced Layout' : 'Default Layout'}
         </Button>
       </fieldset>
@@ -51,7 +51,7 @@ export default function Home() {
           media: [640, 1024, 1280],
           useBalancedLayout: isBalanced,
         }}
-        render={(item) => (
+        render={(item) => {return (
           <div
             style={{
               height: item.height,
@@ -67,7 +67,7 @@ export default function Home() {
           >
             {`${item.height}px - #${item.id}`}
           </div>
-        )}
+        )}}
       />
     </div>
   );

@@ -9,7 +9,7 @@ export default defineConfig({
     lib: {
       entry: resolve(__dirname, 'src/index.tsx'),
       formats: ['es', 'cjs'],
-      fileName: (format) => `index.${format}.js`,
+      fileName: (format) => {return `index.${format}.js`},
     },
     rollupOptions: {
       external: [/^react($|\/.*)/, 'react-dom'],

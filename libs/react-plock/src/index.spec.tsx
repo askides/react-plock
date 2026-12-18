@@ -80,6 +80,7 @@ describe('Plock', () => {
 describe('Balanced Layout', () => {
   it('should distribute items to columns based on height', () => {
     const items = [1, 2, 3, 4];
+
     const heightMap = new Map([
       [1, 100], // tall
       [2, 50], // short
@@ -90,7 +91,7 @@ describe('Balanced Layout', () => {
     const result = createBalancedColumns(
       items,
       2,
-      (item) => heightMap.get(item) || 0
+      (item) => {return heightMap.get(item) || 0}
     );
 
     expect(result).toEqual([
@@ -100,18 +101,21 @@ describe('Balanced Layout', () => {
   });
 
   it('should handle empty items array', () => {
-    const result = createBalancedColumns([], 3, () => 0);
+    const result = createBalancedColumns([], 3, () => {return 0});
+
     expect(result).toEqual([[], [], []]);
   });
 
   it('should handle single column', () => {
     const items = [1, 2, 3];
-    const result = createBalancedColumns(items, 1, () => 100);
+    const result = createBalancedColumns(items, 1, () => {return 100});
+
     expect(result).toEqual([[1, 2, 3]]);
   });
 
   it('should maintain item order within columns', () => {
     const items = [1, 2, 3, 4, 5, 6];
+
     const heightMap = new Map([
       [1, 50],
       [2, 50],
@@ -124,7 +128,7 @@ describe('Balanced Layout', () => {
     const result = createBalancedColumns(
       items,
       3,
-      (item) => heightMap.get(item) || 0
+      (item) => {return heightMap.get(item) || 0}
     );
 
     // With equal heights, items should be distributed evenly while maintaining order

@@ -34,7 +34,7 @@ export function ReactPlock() {
       <fieldset style={{ padding: 16 }}>
         <legend>Settings</legend>
 
-        <Button onClick={() => setIsBalanced(!isBalanced)}>
+        <Button onClick={() => {return setIsBalanced(!isBalanced)}}>
           {isBalanced ? 'Balanced Layout' : 'Default Layout'}
         </Button>
       </fieldset>
@@ -49,7 +49,7 @@ export function ReactPlock() {
           media: [640, 1024, 1280],
           useBalancedLayout: isBalanced,
         }}
-        render={(item) => (
+        render={(item) => {return (
           <div
             style={{
               height: item.height,
@@ -65,7 +65,7 @@ export function ReactPlock() {
           >
             {`${item.height}px - #${item.id}`}
           </div>
-        )}
+        )}}
       />
     </div>
   );

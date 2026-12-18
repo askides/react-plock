@@ -15,11 +15,12 @@ export function useMediaValues(
         columnGap: columnGap[0],
         rowGap: rowGap[0],
       });
+
       return;
     }
 
     const mediaQueries = medias.map((media) =>
-      window.matchMedia(`(min-width: ${media}px)`)
+      {return window.matchMedia(`(min-width: ${media}px)`)}
     );
 
     const onSizeChange = () => {
@@ -33,6 +34,7 @@ export function useMediaValues(
 
       // Update Values
       const idx = Math.min(mediaQueries.length - 1, Math.max(0, matches));
+
       setValues({
         columns: columns[idx],
         columnGap: columnGap[idx],
