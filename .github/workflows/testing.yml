@@ -4,21 +4,22 @@ on:
   pull_request:
     branches:
       - main
-      - dev
 
 jobs:
   main:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - uses: pnpm/action-setup@v3
-        with:
-          version: 8
+      # Reads the pnpm version from packageManager in the root package.json.
+      - uses: pnpm/action-setup@v4
 
-      - run: pnpm install
+      - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm format:check
+      - run: pnpm run --filter react-plock typecheck
       - run: pnpm run --filter react-plock test
+      - run: pnpm run --filter react-plock build
+      - run: pnpm run --filter "./examples/*" build
