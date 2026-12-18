@@ -6,12 +6,19 @@ export function asList(data: number | number[]) {
   return Array.isArray(data) ? data : [data];
 }
 
+type Gap = number | number[];
+
 export type MasonryProps<T> = React.ComponentPropsWithoutRef<'div'> & {
   items: T[];
   render: (item: T, idx: number) => React.ReactNode;
   config: {
     columns: number | number[];
-    gap: number | number[];
+    /** Gap between columns and rows. Used when `columnGap` or `rowGap` is not set. */
+    gap?: Gap;
+    /** Horizontal gap between columns. Overrides `gap`. */
+    columnGap?: Gap;
+    /** Vertical gap between items in a column. Overrides `gap`. */
+    rowGap?: Gap;
     media?: number[];
     useBalancedLayout?: boolean;
   };
@@ -27,10 +34,22 @@ export function Masonry<T>({
 }: MasonryProps<T>) {
   const [heights, setHeights] = useState<Map<T, number>>(new Map());
   const _columns = useMemo(() => asList(config.columns), [config.columns]);
-  const _gaps = useMemo(() => asList(config.gap), [config.gap]);
-  const { columns, gap } = useMediaValues(config.media, _columns, _gaps);
+  const _columnGaps = useMemo(
+    () => asList(config.columnGap ?? config.gap ?? 0),
+    [config.columnGap, config.gap]
+  );
+  const _rowGaps = useMemo(
+    () => asList(config.rowGap ?? config.gap ?? 0),
+    [config.rowGap, config.gap]
+  );
+  const { columns, columnGap, rowGap } = useMediaValues(
+    config.media,
+    _columns,
+    _columnGaps,
+    _rowGaps
+  );
 
-  const styles = useGridStyles(columns, gap);
+  const styles = useGridStyles(columns, columnGap);
 
   if (!columns) return null;
 
@@ -42,7 +61,7 @@ export function Masonry<T>({
   return (
     <Component {...rest} style={styles}>
       {dataColumns.map((column, columnIdx) => (
-        <MasonryRow gap={gap} key={columnIdx}>
+        <MasonryRow gap={rowGap} key={columnIdx}>
           {column.map((item, idx) => (
             <div
               key={idx}

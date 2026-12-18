@@ -81,7 +81,9 @@ export type MasonryProps<T> = React.ComponentPropsWithoutRef<'div'> & {
   render: (item: T, idx: number) => React.ReactNode;
   config: {
     columns: number | number[];
-    gap: number | number[];
+    gap?: number | number[];
+    columnGap?: number | number[];
+    rowGap?: number | number[];
     media?: number[];
     useBalancedLayout?: boolean;
   };
@@ -101,13 +103,26 @@ The masonry render prop. Here's where you define the styles of every tile of the
 
 A configuration object that is used to define the number of columns, media queries and gaps between items.
 
+Use `gap` to set the same spacing between columns and rows. To set them separately, use `columnGap` (horizontal space between columns) and `rowGap` (vertical space between items in a column). Each one accepts a number or an array of breakpoint values, just like `gap`, and falls back to `gap` when it is not set.
+
+```tsx
+<Masonry
+  {...otherProps}
+  config={{
+    columns: 2,
+    columnGap: 24,
+    rowGap: 16,
+  }}
+/>
+```
+
 #### Other Props
 
 As you can see, by using `React.ComponentPropsWithoutRef<"div">` you can simply pass every available property to the div, some examples are **id** and **className**. The only one property that will be overwritten will be the `style` because is used internally for the masonry generation.
 
 ### Important Note
 
-Please, note that in case you are passing an array to the columns attribute of the config property, the number of elements **MUST** be equal to the number of media AND gap breakpoints provided!
+Please, note that in case you are passing an array to the columns attribute of the config property, the number of elements **MUST** be equal to the number of media AND gap (or `columnGap` / `rowGap`) breakpoints provided!
 
 ```tsx
 // Correct: This will be responsive with 3 breakpoints.
