@@ -1,6 +1,6 @@
 {
   "name": "react-plock",
-  "version": "3.6.1",
+  "version": "3.7.1",
   "description": "The 1kB Masonry Grid for React",
   "homepage": "https://github.com/askides/react-plock#readme",
   "bugs": {
@@ -29,7 +29,8 @@
   "scripts": {
     "test": "vitest run",
     "build": "vite build",
-    "prepack": "cp ../../README.md ../../LICENSE ."
+    "prepack": "cp ../../README.md ../../LICENSE .",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json"
   },
   "devDependencies": {
     "@types/react": "^19.0.1",
