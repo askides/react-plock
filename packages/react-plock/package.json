@@ -1,7 +1,7 @@
 {
   "name": "react-plock",
   "version": "3.7.4",
-  "description": "The 1kB Masonry Grid for React",
+  "description": "The tiny masonry grid for React",
   "homepage": "https://github.com/askides/react-plock#readme",
   "bugs": {
     "url": "https://github.com/askides/react-plock/issues"
